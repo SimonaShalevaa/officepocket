@@ -1,4 +1,4 @@
-import { useState, useReducer, useCallback } from "react";
+import { useState, useReducer, useCallback, useEffect } from "react";
 import {
   StyleSheet,
   ScrollView,
@@ -63,6 +63,20 @@ export default function DashboardScreen({ navigation }) {
       loadTransactions();
     }, []),
   );
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener("tabPress", () => {
+      const now = new Date();
+
+      setPeriodType("month");
+      setYear(now.getFullYear());
+      setPeriod(now.getMonth());
+      setCustomStart(new Date(now.getFullYear(), now.getMonth(), 1));
+      setCustomEnd(now);
+    });
+
+    return unsubscribe;
+  }, [navigation]);
 
   const refreshHandler = async () => {
     dispatch({ type: "REFRESH_START" });
