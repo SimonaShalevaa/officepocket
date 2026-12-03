@@ -19,7 +19,7 @@ export default function TabsNavigator() {
   const { colors } = useThemeContext();
   return (
     <Tab.Navigator
-      initialRouteName="Dashboard"
+      initialRouteName="Profile"
       backBehavior="history"
       screenOptions={{
         header: (props) => <AppHeader {...props} />,
