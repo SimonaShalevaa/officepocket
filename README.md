@@ -80,7 +80,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 - **Other screens:** Settings, Edit profile, Change password.
 - **Create / Edit / Delete actions:**
   - Records (finances): create, edit, delete, mark as paid.
-  - Documents: create, delete, share.
+  - Documents: create, edit (description, type and photo), delete, share.
   - Vacations: create, edit, delete.
   - Profile: change name, profile picture and password.
 - Each user sees only their own data (Supabase Row Level Security).
@@ -162,9 +162,10 @@ OfficePocket helps a small business owner keep everyday office work in one place
 
 ### Update / Delete (Mutation)
 
-- **Update:** edit records and vacations; mark a pending payment as paid; change the name, profile picture and password.
+- **Update:** edit records, documents and vacations; mark a pending payment as paid; change the name, profile picture and password.
 - **Delete:** records, documents (row and photo) and vacations, always with a confirmation dialog.
-- **How is the UI updated?** After a change the app goes back to the list, which reloads the data from Supabase when it gets focus.
+- **Document photo change:** when a new photo is chosen during editing, it is uploaded to Storage, the document is updated, and the old photo is deleted.
+- **How is the UI updated?** After a change the app goes back to the list or details screen, which reloads the data from Supabase when it gets focus.
 
 ## 8. Forms & Validation
 
@@ -173,7 +174,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 - Login
 - Register
 - New / Edit record
-- New document
+- New / Edit document
 - New / Edit vacation
 - Edit profile
 - Change password
