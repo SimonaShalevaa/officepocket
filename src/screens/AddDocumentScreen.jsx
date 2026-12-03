@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import {
   StyleSheet,
   View,
@@ -27,19 +27,45 @@ import {
 import FormField from "../components/FormField";
 import AppButton from "../components/AppButton";
 import TypeSelector from "../components/TypeSelector";
+import LoadingView from "../components/LoadingView";
 
-export default function AddDocumentScreen({ navigation }) {
+export default function AddDocumentScreen({ navigation, route }) {
   const { colors } = useThemeContext();
   const styles = createStyles(colors);
+
+  const documentId = route.params?.documentId;
+  const isEditMode = !!documentId;
 
   const [imageUri, setImageUri] = useState(null);
   const [type, setType] = useState("invoice");
   const [title, setTitle] = useState("");
   const [errors, setErrors] = useState({});
   const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(isEditMode);
+  const [originalDocument, setOriginalDocument] = useState(null);
 
   const { bottom } = useSafeAreaInsets();
   const { user } = useAuthContext();
+
+  useEffect(() => {
+    if (!isEditMode) {
+      return;
+    }
+
+    documentApi
+      .getById(documentId)
+      .then((document) => {
+        setOriginalDocument(document);
+        setTitle(document.title);
+        setType(document.type);
+        setImageUri(document.imageUrl);
+      })
+      .catch(() => {
+        Alert.alert("Грешка", "Документът не може да бъде зареден.");
+        navigation.goBack();
+      })
+      .finally(() => setIsLoading(false));
+  }, [documentId]);
 
   const setImageFromResult = (result) => {
     if (result.canceled) {
@@ -106,13 +132,20 @@ export default function AddDocumentScreen({ navigation }) {
 
     setIsSaving(true);
 
+    const documentData = {
+      title: title.trim(),
+      type,
+      imageUri,
+      userId: user.id,
+    };
+
     try {
-      await documentApi.create({
-        title: title.trim(),
-        type,
-        imageUri,
-        userId: user.id,
-      });
+      if (isEditMode) {
+        await documentApi.update(originalDocument, documentData);
+      } else {
+        await documentApi.create(documentData);
+      }
+
       successHaptic();
       navigation.goBack();
     } catch (err) {
@@ -138,7 +171,11 @@ export default function AddDocumentScreen({ navigation }) {
         </Pressable>
       ),
     });
-  }, [navigation, colors, imageUri, type, title, isSaving]);
+  }, [navigation, colors, imageUri, type, title, isSaving, originalDocument]);
+
+  if (isLoading) {
+    return <LoadingView />;
+  }
 
   return (
     <KeyboardAwareScrollView

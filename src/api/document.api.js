@@ -59,6 +59,32 @@ export async function create({ title, type, imageUri, userId }) {
   return transformDocument(response.data[0]);
 }
 
+export async function update(document, { title, type, imageUri, userId }) {
+  const documentData = { title, type };
+  const isNewImage = imageUri !== document.imageUrl;
+
+  if (isNewImage) {
+    documentData.image_path = `${userId}/${Date.now()}.jpg`;
+    await uploadImage(documentData.image_path, imageUri);
+  }
+
+  const response = await api.patch(
+    `/documents?id=eq.${document.id}`,
+    documentData,
+    { headers: { Prefer: "return=representation" } },
+  );
+
+  if (response.data.length === 0) {
+    throw new Error("Document was not updated");
+  }
+
+  if (isNewImage) {
+    await storageClient.delete(`/object/${BUCKET}/${document.imagePath}`);
+  }
+
+  return transformDocument(response.data[0]);
+}
+
 export async function remove(document) {
   await api.delete(`/documents?id=eq.${document.id}`);
   await storageClient.delete(`/object/${BUCKET}/${document.imagePath}`);

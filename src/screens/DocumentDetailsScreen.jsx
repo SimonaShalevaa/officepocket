@@ -105,6 +105,10 @@ export default function DocumentDetailsScreen({ route, navigation }) {
     );
   };
 
+  const editHandler = () => {
+    navigation.navigate("AddDocument", { documentId });
+  };
+
   const confirmDeleteHandler = async () => {
     try {
       await documentApi.remove(document);
@@ -170,12 +174,17 @@ export default function DocumentDetailsScreen({ route, navigation }) {
         />
       </View>
 
+      <AppButton
+        title={isSharing ? "Споделяне..." : "Сподели"}
+        onPress={shareHandler}
+        disabled={isSharing}
+      />
+
       <View style={styles.actions}>
         <AppButton
-          title={isSharing ? "Споделяне..." : "Сподели"}
+          title="Редактирай"
           variant="outline"
-          onPress={shareHandler}
-          disabled={isSharing}
+          onPress={editHandler}
           style={styles.actionButton}
         />
         <AppButton

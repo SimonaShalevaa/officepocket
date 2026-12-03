@@ -106,7 +106,9 @@ export default function RootNavigator() {
             <Stack.Screen
               name="AddDocument"
               component={AddDocumentScreen}
-              options={{ title: "Нов документ" }}
+              options={({ route }) => ({
+                title: route.params?.documentId ? "Редакция" : "Нов документ",
+              })}
             />
           </>
         ) : (
