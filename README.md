@@ -91,7 +91,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 
 1. **When the app starts**, it shows a loading indicator and checks if there is a saved session.
 2. **The authentication status is checked** by reading the refresh token from Secure Store. If it exists, the app asks Supabase for a new access token.
-3. **On successful login or registration**, the access token is kept in memory and added to every request. The refresh token is saved in Secure Store. The user is taken to the Dashboard.
+3. **On successful login or registration**, the access token is kept in memory and added to every request. The refresh token is saved in Secure Store. The user is taken to the Profile tab.
 4. **On logout** (Profile → Logout, with confirmation), the tokens are removed from memory and from Secure Store, and the user goes back to the Login screen.
 
 ### Session Persistence
@@ -110,7 +110,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 
 ### Main Navigation
 
-- **Bottom Tabs** with 5 sections: Dashboard, Finances, Documents, Vacations, Profile.
+- **Bottom Tabs** with 5 sections: Dashboard, Finances, Documents, Vacations, Profile. The app opens on **Profile**.
 
 ### Nested Navigation
 
@@ -212,7 +212,7 @@ Errors are shown under the field in red, and the phone vibrates shortly.
 
 ## 10. Typical User Flow
 
-1. The user registers and is taken to the Dashboard.
+1. The user registers and is taken to the Profile tab.
 2. In **Finances** they add an expense, for example "Office rent", choose the category "Rent" and mark it as pending.
 3. On the **Dashboard** they see the monthly balance and the pending payment. Later they open **Pending payments** and mark it as paid.
 4. In **Documents** they take a photo of the invoice and share it with their accountant.
