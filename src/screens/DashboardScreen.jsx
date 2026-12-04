@@ -8,7 +8,6 @@ import {
   RefreshControl,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import { Button } from "@react-navigation/elements";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useThemeContext } from "../contexts/theme/ThemeContext";
@@ -311,10 +310,6 @@ export default function DashboardScreen({ navigation }) {
           <Ionicons name="chevron-forward" size={20} color={colors.pending} />
         </Pressable>
       )}
-
-      <Button screen="Finances" variant="filled" color={colors.primaryButton}>
-        Към финансите
-      </Button>
     </ScrollView>
   );
 }
