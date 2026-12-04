@@ -3,7 +3,6 @@ import {
   StyleSheet,
   View,
   Text,
-  Image,
   Pressable,
   Alert,
   Linking,
@@ -11,6 +10,7 @@ import {
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as ImagePicker from "expo-image-picker";
+import { Image } from "expo-image";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useThemeContext } from "../contexts/theme/ThemeContext";
@@ -267,7 +267,6 @@ function createStyles(colors) {
     image: {
       width: "100%",
       height: "100%",
-      resizeMode: "cover",
     },
     placeholder: {
       flex: 1,

@@ -1,4 +1,5 @@
-import { StyleSheet, View, Text, Image, Pressable } from "react-native";
+import { StyleSheet, View, Text, Pressable } from "react-native";
+import { Image } from "expo-image";
 import { useNavigation } from "@react-navigation/native";
 
 import { useThemeContext } from "../contexts/theme/ThemeContext";
@@ -9,6 +10,7 @@ export default function DocumentItem({
   title,
   type,
   imageUrl,
+  imagePath,
   createdAt,
 }) {
   const { colors } = useThemeContext();
@@ -26,7 +28,7 @@ export default function DocumentItem({
       onPress={pressHandler}
     >
       <Image
-        source={{ uri: imageUrl }}
+        source={{ uri: imageUrl, cacheKey: imagePath }}
         style={styles.thumbnail}
       />
 

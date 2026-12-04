@@ -3,7 +3,6 @@ import {
   StyleSheet,
   View,
   Text,
-  Image,
   ScrollView,
   Alert,
   RefreshControl,
@@ -11,6 +10,7 @@ import {
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import * as Sharing from "expo-sharing";
+import { Image } from "expo-image";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useThemeContext } from "../contexts/theme/ThemeContext";
@@ -151,7 +151,11 @@ export default function DocumentDetailsScreen({ route, navigation }) {
         style={({ pressed }) => [styles.imageBox, pressed && styles.pressed]}
         onPress={() => setIsImageOpen(true)}
       >
-        <Image source={{ uri: document.imageUrl }} style={styles.image} />
+        <Image
+          source={{ uri: document.imageUrl, cacheKey: document.imagePath }}
+          style={styles.image}
+          contentFit="contain"
+        />
         <View style={styles.expandIcon}>
           <Ionicons name="expand-outline" size={18} color={colors.white} />
         </View>
@@ -222,7 +226,6 @@ function createStyles(colors) {
     image: {
       width: "100%",
       aspectRatio: 3 / 4,
-      resizeMode: "contain",
     },
     pressed: {
       opacity: 0.8,

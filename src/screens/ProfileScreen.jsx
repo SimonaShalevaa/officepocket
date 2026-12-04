@@ -3,7 +3,6 @@ import {
   StyleSheet,
   View,
   Text,
-  Image,
   Pressable,
   Alert,
   Linking,
@@ -12,6 +11,7 @@ import {
   RefreshControl,
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import { Image } from "expo-image";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useThemeContext } from "../contexts/theme/ThemeContext";
@@ -179,7 +179,10 @@ export default function ProfileScreen({ navigation }) {
         accessibilityLabel="Профилна снимка"
       >
         {avatarUrl ? (
-          <Image source={{ uri: avatarUrl }} style={styles.avatarImage} />
+          <Image
+            source={{ uri: avatarUrl, cacheKey: user.avatarPath }}
+            style={styles.avatarImage}
+          />
         ) : (
           <Text style={styles.avatarText}>
             {user.name.charAt(0).toUpperCase()}

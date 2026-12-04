@@ -56,7 +56,8 @@
             "backgroundColor": "#121614"
           }
         }
-      ]
+      ],
+      "expo-image"
     ],
     "extra": {
       "eas": {
