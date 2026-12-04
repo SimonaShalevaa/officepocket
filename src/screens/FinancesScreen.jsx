@@ -1,4 +1,4 @@
-import { useReducer, useCallback } from "react";
+import { useState, useReducer, useCallback } from "react";
 import { StyleSheet, FlatList, View, Text, RefreshControl } from "react-native";
 
 import { useFocusEffect } from "@react-navigation/native";
@@ -6,8 +6,11 @@ import { useFocusEffect } from "@react-navigation/native";
 import { useThemeContext } from "../contexts/theme/ThemeContext";
 import { listReducer, initialListState } from "../reducers/listReducer";
 import { transactionApi } from "../api";
+import { paymentFilterLabels } from "../utils/formatUtils";
+import { selectionHaptic } from "../utils/haptics";
 
 import TransactionItem from "../components/TransactionItem";
+import TypeSelector from "../components/TypeSelector";
 import LoadingView from "../components/LoadingView";
 import ErrorView from "../components/ErrorView";
 
@@ -17,6 +20,7 @@ export default function FinancesScreen() {
 
   const [state, dispatch] = useReducer(listReducer, initialListState);
   const { items: transactions, isLoading, isRefreshing, error } = state;
+  const [filter, setFilter] = useState("all");
 
   const loadTransactions = async () => {
     try {
@@ -46,6 +50,23 @@ export default function FinancesScreen() {
     await loadTransactions();
   };
 
+  const filterChangeHandler = (newFilter) => {
+    selectionHaptic();
+    setFilter(newFilter);
+  };
+
+  const filteredTransactions = transactions.filter((transaction) => {
+    if (filter === "paid") {
+      return transaction.isPaid;
+    }
+
+    if (filter === "pending") {
+      return !transaction.isPaid;
+    }
+
+    return true;
+  });
+
   if (isLoading) {
     return <LoadingView />;
   }
@@ -56,7 +77,7 @@ export default function FinancesScreen() {
 
   return (
     <FlatList
-      data={transactions}
+      data={filteredTransactions}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => <TransactionItem {...item} />}
       contentContainerStyle={styles.content}
@@ -70,16 +91,32 @@ export default function FinancesScreen() {
       }
       ListHeaderComponent={
         transactions.length > 0 ? (
-          <Text style={styles.subtitle}>{transactions.length} записа</Text>
+          <View style={styles.header}>
+            <TypeSelector
+              value={filter}
+              onChange={filterChangeHandler}
+              labels={paymentFilterLabels}
+            />
+            <Text style={styles.subtitle}>
+              {filteredTransactions.length}{" "}
+              {filteredTransactions.length === 1 ? "запис" : "записа"}
+            </Text>
+          </View>
         ) : null
       }
       ListEmptyComponent={
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>Още няма записи</Text>
-          <Text style={styles.emptyText}>
-            Натисни „+“ горе вдясно, за да добавиш първия.
-          </Text>
-        </View>
+        transactions.length > 0 ? (
+          <View style={styles.empty}>
+            <Text style={styles.emptyText}>Няма записи в този филтър.</Text>
+          </View>
+        ) : (
+          <View style={styles.empty}>
+            <Text style={styles.emptyTitle}>Още няма записи</Text>
+            <Text style={styles.emptyText}>
+              Натисни „+“ горе вдясно, за да добавиш първия.
+            </Text>
+          </View>
+        )
       }
     />
   );
@@ -90,6 +127,9 @@ function createStyles(colors) {
     content: {
       flexGrow: 1,
       padding: 16,
+      gap: 10,
+    },
+    header: {
       gap: 10,
     },
     subtitle: {

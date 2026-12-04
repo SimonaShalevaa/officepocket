@@ -5,6 +5,12 @@ export const typeLabels = {
   dividend: "Дивидент",
 };
 
+export const paymentFilterLabels = {
+  all: "Всички",
+  paid: "Платени",
+  pending: "Чакащи",
+};
+
 export const documentTypeLabels = {
   invoice: "Фактура",
   receipt: "Бележка",
