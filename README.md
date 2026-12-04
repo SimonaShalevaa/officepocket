@@ -82,7 +82,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
   - Records (finances): create, edit, delete, mark as paid.
   - Documents: create, edit (description, type and photo), delete, share.
   - Vacations: create, edit, delete.
-  - Profile: change name, profile picture and password.
+  - Profile: change name, company, position, profile picture and password.
 - Each user sees only their own data (Supabase Row Level Security).
 
 ## 3. Authentication & Session Handling
@@ -163,7 +163,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 
 ### Update / Delete (Mutation)
 
-- **Update:** edit records, documents and vacations; mark a pending payment as paid; change the name, profile picture and password.
+- **Update:** edit records, documents and vacations; mark a pending payment as paid; change the name, company, position, profile picture and password.
 - **Delete:** records, documents (row and photo) and vacations, always with a confirmation dialog.
 - **Document photo change:** when a new photo is chosen during editing, it is uploaded to Storage, the document is updated, and the old photo is deleted.
 - **How is the UI updated?** After a change the app goes back to the list or details screen, which reloads the data from Supabase when it gets focus.
@@ -177,7 +177,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 - New / Edit record
 - New / Edit document
 - New / Edit vacation
-- Edit profile
+- Edit profile (name, company, position)
 - Change password
 
 ### Validation Rules
@@ -187,6 +187,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
 - **Amount:** required, must be a number greater than 0, maximum 2 decimal places (comma or dot).
 - **Description:** required, between 3 and 100 characters.
 - **Name:** required, between 2 and 50 characters.
+- **Company and position:** optional, up to 80 and 50 characters. They are saved in the user's profile data in Supabase Auth and shown in Profile under the name.
 - **Vacation dates:** end date cannot be before start date, the period must contain at least one working day, and a paid vacation cannot be longer than the days left.
 - **Document:** a photo is required.
 
