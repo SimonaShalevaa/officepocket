@@ -6,7 +6,8 @@ React Native exam project – SoftUni, 2026.
 
 ## Download
 
-- **APK (Android):** _link will be added here_
+- **APK (Android):** [Download OfficePocket.apk](https://github.com/SimonaShalevaa/officepocket/releases/download/exam-v1.0/OfficePocket.apk)
+- **Release page:** [OfficePocket v1.0](https://github.com/SimonaShalevaa/officepocket/releases/tag/exam-v1.0)
 - **Demo account:**
   - Email: `test@gmail.com`
   - Password: `123456`
