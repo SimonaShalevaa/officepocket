@@ -128,6 +128,7 @@ OfficePocket helps a small business owner keep everyday office work in one place
   - Documents – documents with photo thumbnail, type and date.
   - Vacations – vacations with period, type, working days and status.
 - **Interaction:** tap an item to open its details, pull down to refresh, "+" button to add a new item.
+- **Filter:** in Finances the user can switch between **All / Paid / Pending** records. The filter works on the loaded list, so it changes instantly.
 
 ### Details Screen
 

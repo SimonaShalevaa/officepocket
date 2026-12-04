@@ -201,6 +201,17 @@ export default function ProfileScreen({ navigation }) {
       </Pressable>
 
       <Text style={styles.name}>{user.name}</Text>
+      {!!user.position && <Text style={styles.position}>{user.position}</Text>}
+      {!!user.company && (
+        <View style={styles.companyRow}>
+          <Ionicons
+            name="business-outline"
+            size={16}
+            color={colors.textMuted}
+          />
+          <Text style={styles.company}>{user.company}</Text>
+        </View>
+      )}
       <Text style={styles.email}>{user.email}</Text>
 
       <AppButton
@@ -268,6 +279,22 @@ function createStyles(colors) {
       color: colors.text,
       fontSize: 24,
       fontWeight: "bold",
+    },
+    position: {
+      color: colors.primary,
+      fontSize: 16,
+      fontWeight: "600",
+      marginTop: 4,
+    },
+    companyRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 6,
+      marginTop: 4,
+    },
+    company: {
+      color: colors.text,
+      fontSize: 15,
     },
     email: {
       color: colors.textMuted,

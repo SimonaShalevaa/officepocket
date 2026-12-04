@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { StyleSheet, View, Text, Pressable, Alert } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
@@ -13,11 +13,16 @@ export default function EditProfileScreen({ navigation }) {
   const { colors } = useThemeContext();
   const styles = createStyles(colors);
 
-  const { user, updateName } = useAuthContext();
+  const { user, updateProfile } = useAuthContext();
 
   const [name, setName] = useState(user.name);
+  const [company, setCompany] = useState(user.company);
+  const [position, setPosition] = useState(user.position);
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+
+  const companyRef = useRef(null);
+  const positionRef = useRef(null);
 
   const nameChangeHandler = (text) => {
     setName(text);
@@ -40,11 +45,15 @@ export default function EditProfileScreen({ navigation }) {
     setIsSaving(true);
 
     try {
-      await updateName(name.trim());
+      await updateProfile({
+        name: name.trim(),
+        company: company.trim(),
+        position: position.trim(),
+      });
       successHaptic();
       navigation.goBack();
     } catch (err) {
-      Alert.alert("Грешка", "Името не беше запазено. Опитайте отново.");
+      Alert.alert("Грешка", "Профилът не беше запазен. Опитайте отново.");
       setIsSaving(false);
     }
   };
@@ -66,7 +75,7 @@ export default function EditProfileScreen({ navigation }) {
         </Pressable>
       ),
     });
-  }, [navigation, colors, name, isSaving]);
+  }, [navigation, colors, name, company, position, isSaving]);
 
   return (
     <KeyboardAwareScrollView
@@ -81,6 +90,31 @@ export default function EditProfileScreen({ navigation }) {
         error={error}
         placeholder="Иван Иванов"
         autoComplete="name"
+        maxLength={50}
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => companyRef.current?.focus()}
+      />
+
+      <FormField
+        ref={companyRef}
+        label="Фирма (по избор)"
+        value={company}
+        onChangeText={setCompany}
+        placeholder="Моята фирма ООД"
+        autoComplete="organization"
+        maxLength={80}
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => positionRef.current?.focus()}
+      />
+
+      <FormField
+        ref={positionRef}
+        label="Длъжност (по избор)"
+        value={position}
+        onChangeText={setPosition}
+        placeholder="Управител"
         maxLength={50}
         returnKeyType="done"
         onSubmitEditing={saveHandler}

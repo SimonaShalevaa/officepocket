@@ -81,8 +81,8 @@ export default function AuthProvider({ children }) {
     setUser(updatedUser);
   };
 
-  const updateName = async (name) => {
-    const updatedUser = await authApi.updateName(name);
+  const updateProfile = async (profileData) => {
+    const updatedUser = await authApi.updateProfile(profileData);
     setUser(updatedUser);
   };
 
@@ -126,7 +126,7 @@ export default function AuthProvider({ children }) {
     login,
     register,
     logout,
-    updateName,
+    updateProfile,
     refreshUser,
     updateAvatar,
     removeAvatar,

@@ -33,9 +33,9 @@ export async function getUser() {
   return transformUser(response.data);
 }
 
-export async function updateName(name) {
+export async function updateProfile({ name, company, position }) {
   const response = await api.put(`${SUPABASE_URL}/auth/v1/user`, {
-    data: { name },
+    data: { name, company, position },
   });
 
   return transformUser(response.data);
@@ -66,6 +66,8 @@ function transformUser(user) {
     id: user.id,
     email: user.email,
     name: user.user_metadata?.name ?? user.email.split("@")[0],
+    company: user.user_metadata?.company ?? "",
+    position: user.user_metadata?.position ?? "",
     avatarPath: user.user_metadata?.avatar_path ?? null,
   };
 }
